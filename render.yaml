@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: mnist-course-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: '10000'

@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-12-26T09:37:29.974246+00:00",
+  "checks": [
+    {
+      "route": "/",
+      "status_code": 200
+    },
+    {
+      "route": "/static/app.js",
+      "status_code": 200
+    },
+    {
+      "route": "/static/style.css",
+      "status_code": 200
+    },
+    {
+      "route": "/health",
+      "status_code": 200
+    },
+    {
+      "sample": "digit_7_white.png",
+      "status_code": 200,
+      "digit": 7,
+      "probability": 0.9999997615814209
+    },
+    {
+      "sample": "digit_7_black.png",
+      "status_code": 200,
+      "digit": 7,
+      "probability": 0.9999997615814209
+    },
+    {
+      "case": "blank",
+      "status_code": 422
+    },
+    {
+      "case": "missing_image",
+      "status_code": 400
+    }
+  ],
+  "original_core_files_match": {
+    "app.py": true,
+    "data.py": true,
+    "models.py": true,
+    "demo_preprocess.py": true,
+    "vgg_outputs/vgg_10/best.pt": true
+  },
+  "checkpoint_sha256": "9a59b3e4da003040fad0d7663d419f639caa1d4997b17202ef49328b0bac45c4",
+  "training_performed": false,
+  "dataset_evaluation_performed": false,
+  "docker_build_verified": false,
+  "cloud_deployment_verified": false,
+  "note": "Flask test client on existing Windows environment; Linux CPU Docker build and 512MB cloud memory remain unverified."
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手写数字识别 · 图片上传演示</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body><main>
+<header><div class="eyebrow">人工智能课程实验 / MNIST</div><h1>上传一个数字，看看模型怎么读。</h1>
+<p class="intro">支持黑底白字与白底黑字。请选择背景简洁、只包含一个 0–9 数字的图片。</p>
+<div class="model-status"><span id="model-dot" class="dot"></span><span id="model-status" role="status">正在加载模型…</span><button type="button" id="retry" class="link-button" hidden>重试连接</button></div>
+</header>
+<div class="workspace">
+<section class="upload-panel" aria-labelledby="upload-heading"><div class="section-label">01 / 输入图片</div><h2 id="upload-heading">选择一张数字图片</h2>
+<form id="upload-form"><label class="file-picker" for="image-file"><span>＋ 选择图片</span><small>PNG、JPG · 最大 5 MB</small></label>
+<input id="image-file" type="file" name="image" accept="image/png,image/jpeg,.png,.jpg,.jpeg">
+<div class="image-frame"><div id="empty-preview"><div class="empty-number">0–9</div><p>图片预览将显示在这里</p></div><img id="source-image" alt="上传图片预览" hidden></div>
+<p id="file-info" class="file-info">尚未选择图片</p><div class="actions"><button id="recognize" class="primary" type="submit" disabled>识别数字</button><button id="clear" class="secondary" type="button">清空</button></div></form>
+<p class="hint">数字尽量完整、清晰。图片上传至服务器进行识别，本应用不主动保存上传图片。</p></section>
+<section class="result-panel" aria-labelledby="result-heading"><div class="section-label">02 / 识别结果</div><h2 id="result-heading">模型的判断</h2>
+<div class="prediction"><div id="digit" aria-live="polite">—</div><div><span class="small-label">模型概率</span><div id="probability">等待识别</div></div></div>
+<p id="status" class="status" role="status" aria-live="polite">选择图片后，点击“识别数字”。</p>
+<div id="details" hidden><div class="input-details"><img id="model-input" alt="实际送入模型的28乘28灰度图片"><div><strong>模型实际输入 · 28×28</strong><p id="preprocessing"></p></div></div>
+<div class="candidate-heading">前三个候选数字</div><div id="top3"></div></div>
+<p class="result-note">概率是模型输出，未经置信度校准。非数字、多位数字或复杂背景图片可能误判。</p>
+</section></div>
+<footer><strong>VGG 10 · 双底色增强 · 第 20 轮</strong><span>28×28 灰度图直接标准化；普通图片裁剪居中并保留底色。普通图片演示效果不等同于 MNIST 测试准确率。</span></footer>
+</main></body></html>
